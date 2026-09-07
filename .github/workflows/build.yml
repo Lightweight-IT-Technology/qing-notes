@@ -1,0 +1,40 @@
+name: 构建
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建 Windows 版
+        run: dotnet publish -f net9.0-windows10.0.19041.0 -c Release -o publish/windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qing-notes-windows
+          path: publish/windows
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建 macOS 版
+        run: dotnet publish -f net9.0-maccatalyst -c Release -o publish/macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qing-notes-macos
+          path: publish/macos
+
+  android:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建 Android 版 APK
+        run: dotnet publish -f net9.0-android -c Release -o publish/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qing-notes-android
+          path: publish/android
